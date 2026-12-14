@@ -9,7 +9,9 @@ html, body, #root { height: 100%; }
 
 body {
   margin: 0;
-  background: #fff;
+  background: linear-gradient(180deg, #dcdef1 0%, #eccfdb 55%, #f4d6bd 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--ink);
   font-family: "Jost", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -65,41 +67,52 @@ a { color: inherit; text-decoration: none; }
 
 .main { flex: 1; padding: 80px 40px; position: relative; z-index: 1; }
 
-.scene-bg {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.scene-sky,
-.scene-clouds,
-.scene-wings {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.scene-sky    { background-image: url("/sky.webp"); }
-.scene-clouds { background-image: url("/clouds-swings.webp"); }
-.scene-wings {
-  background-image: url("/wings.webp");
-  transform-origin: center 60%;
-  animation: flap 2.4s ease-in-out infinite;
-}
-
-@keyframes flap {
-  0%, 100% { transform: translateY(2px) scaleY(0.97); }
-  50%      { transform: translateY(-6px) scaleY(1.05); }
-}
-
 .home-hero {
   position: relative;
   max-width: 720px;
   margin: 0 auto;
+  text-align: center;
+}
+
+.home-hero .hero-sub { margin-left: auto; margin-right: auto; }
+
+.treeline {
+  margin: 96px auto 0;
+  max-width: 1100px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.pixel-tree-wrap {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pixel-tree {
+  display: block;
+  width: 140px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  filter: drop-shadow(0 4px 10px rgba(26, 35, 64, 0.08));
+}
+
+.pixel-tree-caption {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .treeline { gap: 10px; margin-top: 64px; }
+  .pixel-tree { width: 90px; }
 }
 
 .page { max-width: 720px; margin: 0 auto; }
@@ -387,10 +400,6 @@ a { color: inherit; text-decoration: none; }
   font-weight: 400;
   letter-spacing: 0.01em;
   max-width: 32ch;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-wings { animation: none; }
 }
 
 @media (max-width: 640px) {
